@@ -1,6 +1,6 @@
 # Red Team Subdomain Reconnaissance Tool
 
-A streamlined, automated reconnaissance utility designed for red team operations with minimal configuration required. Perfect for junior team members to execute comprehensive subdomain enumeration.
+A streamlined, automated reconnaissance utility designed for red team operations with minimal configuration required. 
 
 ## Features
 
@@ -132,7 +132,7 @@ EOF
 
 ## Usage Examples
 
-### 1. Quick Scan (Junior Team Member)
+### 1. Quick Scan  
 ```bash
 # Minimal command - passive recon only
 python3 recon.py -t targetcompany.com
@@ -203,17 +203,15 @@ python3 recon.py -t targetcompany.com \
 
 ## Best Practices
 
-### For Junior Team Members
-1. **Start Simple**: Use basic command first: `python3 recon.py -t target.com`
-2. **Add Wordlist**: Once comfortable, add: `-w wordlist.txt`
-3. **Review Output**: Always check the `in_scope.txt` file for targets
-4. **Save Evidence**: Keep all output files for documentation
+ **Start Simple**: Use basic command first: `python3 recon.py -t target.com`
+ **Add Wordlist**: Once comfortable, add: `-w wordlist.txt`
+ **Review Output**: Always check the `in_scope.txt` file for targets
+ **Save Evidence**: Keep all output files for documentation
 
-### For Team Leads
-1. **Define Scope**: Always specify `-s` patterns based on engagement scope
-2. **Tune Threads**: Adjust `-th` based on network conditions (default 50 is safe)
-3. **Verbose Mode**: Use `-v` for troubleshooting and training
-4. **Automation**: Integrate into CI/CD pipelines for continuous reconnaissance
+**Define Scope**: Always specify `-s` patterns based on engagement scope
+**Tune Threads**: Adjust `-th` based on network conditions (default 50 is safe)
+**Verbose Mode**: Use `-v` for troubleshooting and training
+**Automation**: Integrate into CI/CD pipelines for continuous reconnaissance
 
 ### Operational Security
 - **Passive First**: Run passive recon before active to minimize footprint
@@ -295,7 +293,7 @@ cat results/*_in_scope.txt | awk '{print $1}' | httpx -o live_hosts.txt
 
 ## Training Mode
 
-For training junior team members:
+For training:
 
 ```bash
 # Step 1: Explain passive recon (safe, no target interaction)
@@ -321,9 +319,6 @@ This tool is provided for authorized security testing only. Users are responsibl
 - DNS resolution: dnspython library
 - Concept: Industry-standard subdomain enumeration methodology
 
-## Support
-
-For issues, questions, or feature requests, contact your red team lead.
 
 ---
 
