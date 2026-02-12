@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  recon:
+    build: .
+    image: redteam/recon:latest
+    container_name: recon-tool
+    volumes:
+      - ./results:/recon/results
+      - ./wordlists:/recon/wordlists:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Override command to run scan
+    # Example: docker-compose run recon python3 recon.py -t example.com
+    stdin_open: true
+    tty: true

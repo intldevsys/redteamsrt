@@ -1,0 +1,190 @@
+Red Team Recon Tool - File Structure
+=====================================
+
+recon/
+│
+├── 🐍 Core Tool
+│   ├── recon.py                    # Main reconnaissance engine (500+ lines)
+│   ├── requirements.txt            # Python dependencies
+│   └── wordlist.txt                # Sample subdomain wordlist (250+ words)
+│
+├── 📚 Documentation
+│   ├── README.md                   # Comprehensive user guide
+│   ├── QUICKSTART.md               # 30-second start for juniors
+│   ├── CHEATSHEET.md               # Command reference & examples
+│   ├── DEPLOYMENT.md               # Enterprise deployment guide
+│   ├── PROJECT_SUMMARY.md          # Complete project overview
+│   ├── GETTING_STARTED.txt         # Quick start banner
+│   └── FILE_STRUCTURE.txt          # This file
+│
+├── 🔧 Scripts & Automation
+│   ├── install.sh                  # Automated installation
+│   ├── test_demo.sh                # Demo & test suite
+│   ├── example_workflow.sh         # Integration examples
+│   └── Makefile                    # Convenient make targets
+│
+├── 🐳 Docker Support
+│   ├── Dockerfile                  # Container definition
+│   ├── docker-compose.yml          # Docker Compose config
+│   └── .dockerignore               # Build exclusions
+│
+├── ⚙️  Configuration
+│   ├── config.yaml.example         # Advanced config template
+│   └── .gitignore                  # Git exclusions
+│
+└── 📊 Output (created at runtime)
+    └── results/
+        ├── target_TIMESTAMP_all_subdomains.txt
+        ├── target_TIMESTAMP_resolved.txt
+        ├── target_TIMESTAMP_in_scope.txt      ⭐ PRIMARY OUTPUT
+        ├── target_TIMESTAMP_out_of_scope.txt
+        └── target_TIMESTAMP_report.json
+
+
+File Counts by Category:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Core Tool:               3 files
+Documentation:           7 files
+Scripts & Automation:    4 files
+Docker Support:          3 files
+Configuration:           2 files
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TOTAL:                  19 files
+
+
+Key Features by File:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+recon.py
+  ✓ 5-phase workflow (Passive → Active → Permute → Resolve → Filter)
+  ✓ 4 passive recon sources (no API keys needed)
+  ✓ Multi-threaded DNS brute forcing
+  ✓ Intelligent subdomain permutation
+  ✓ Concurrent DNS resolution (50-200 threads)
+  ✓ Wildcard scope filtering
+  ✓ Multiple output formats
+  ✓ Colored terminal output
+  ✓ Comprehensive error handling
+
+README.md
+  ✓ Installation instructions
+  ✓ Usage examples
+  ✓ Command-line options
+  ✓ Workflow explanation
+  ✓ Best practices
+  ✓ Integration examples
+  ✓ Troubleshooting guide
+
+QUICKSTART.md
+  ✓ 30-second start guide
+  ✓ Common commands
+  ✓ Output explanation
+  ✓ Training exercises
+  ✓ Typical workflow
+  ✓ Success criteria
+
+CHEATSHEET.md
+  ✓ Quick command reference
+  ✓ Performance tuning
+  ✓ Common workflows
+  ✓ Integration one-liners
+  ✓ Docker commands
+  ✓ Pro tips
+
+DEPLOYMENT.md
+  ✓ Standalone deployment
+  ✓ Docker deployment
+  ✓ Team server setup
+  ✓ CI/CD integration (GitHub, GitLab, Jenkins)
+  ✓ Security hardening
+  ✓ Backup strategies
+
+install.sh
+  ✓ Dependency checking
+  ✓ Automated installation
+  ✓ Verification tests
+  ✓ Success confirmation
+
+test_demo.sh
+  ✓ 4 demo scenarios
+  ✓ Safe public targets
+  ✓ Progress indicators
+  ✓ Results summary
+  ✓ Interactive mode
+
+example_workflow.sh
+  ✓ Full engagement workflow
+  ✓ Integration with nmap, httpx, nuclei
+  ✓ Screenshot capture
+  ✓ Automated reporting
+  ✓ Summary generation
+
+
+Documentation Levels:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Junior Team Members:
+  1. GETTING_STARTED.txt    (Quick banner)
+  2. QUICKSTART.md          (5-minute guide)
+  3. CHEATSHEET.md          (Reference)
+
+Team Leads:
+  1. README.md              (Full docs)
+  2. DEPLOYMENT.md          (Enterprise)
+  3. example_workflow.sh    (Integration)
+
+Everyone:
+  1. PROJECT_SUMMARY.md     (Overview)
+  2. test_demo.sh           (Demo)
+
+
+Quick Commands:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Install:        make install  OR  ./install.sh
+Test:           make demo     OR  ./test_demo.sh
+Quick Scan:     python3 recon.py -t example.com
+With Wordlist:  python3 recon.py -t target.com -w wordlist.txt
+Docker:         docker build -t redteam/recon .
+Help:           python3 recon.py --help
+
+
+Dependencies:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Python 3.7+
+  └── dnspython (DNS resolution)
+  └── requests (HTTP/API calls)
+
+Optional:
+  └── Docker (containerization)
+  └── make (convenience)
+
+
+Output Formats:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TXT:   Human-readable, one domain per line
+JSON:  Machine-readable, complete metadata
+
+
+Integration Points:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Input from:     Scope definitions, wordlists
+Output to:      nmap, httpx, nuclei, masscan, aquatone, etc.
+Automation:     CI/CD, cron, scripts
+
+
+═══════════════════════════════════════════════════════════════════
+
+Total Lines of Code:     ~500 (recon.py)
+Total Documentation:     ~2000 lines
+Total Scripts:           ~400 lines
+Total Project:           ~3000 lines
+
+Status: ✅ Production Ready
+Version: 1.0.0
+Created: 2026-02-11
+
+═══════════════════════════════════════════════════════════════════

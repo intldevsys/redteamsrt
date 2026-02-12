@@ -1,0 +1,114 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║     RED TEAM SUBDOMAIN RECONNAISSANCE TOOL                       ║
+║     Quick Start Guide                                            ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+
+🚀 FASTEST START (30 seconds):
+
+  1. Install dependencies:
+     pip3 install -r requirements.txt
+
+  2. Run your first scan:
+     python3 recon.py -t example.com
+
+  3. Check results:
+     cat results/*_in_scope.txt
+
+
+📚 AVAILABLE DOCUMENTATION:
+
+  For Junior Team Members:
+    → QUICKSTART.md      (Easy 5-minute guide)
+    → CHEATSHEET.md      (Command reference)
+
+  For Team Leads:
+    → README.md          (Full documentation)
+    → DEPLOYMENT.md      (Enterprise deployment)
+
+  For Everyone:
+    → PROJECT_SUMMARY.md (Complete overview)
+
+
+🧪 TEST THE TOOL:
+
+  Run the demo suite:
+    ./test_demo.sh
+
+  Or use make:
+    make install
+    make demo
+
+
+🎯 COMMON COMMANDS:
+
+  # Passive only (safest, no target interaction)
+  python3 recon.py -t target.com
+
+  # With active brute forcing
+  python3 recon.py -t target.com -w wordlist.txt
+
+  # Verbose output (see what's happening)
+  python3 recon.py -t target.com -w wordlist.txt -v
+
+  # Custom scope
+  python3 recon.py -t target.com -s "*.target.com" "*.prod.target.com"
+
+
+📊 WORKFLOW:
+
+  Phase 1: Passive Recon     → Public data sources (safe)
+  Phase 2: Active Recon      → DNS brute forcing (detectable)
+  Phase 3: Permutation       → Generate variations
+  Phase 4: Resolution        → Verify all domains exist
+  Phase 5: Scope Filtering   → In-scope vs out-of-scope
+
+
+📁 OUTPUT FILES:
+
+  After each scan, check the results/ directory:
+
+  *_in_scope.txt      ← YOUR PRIMARY TARGET LIST ⭐
+  *_all_subdomains.txt
+  *_resolved.txt
+  *_out_of_scope.txt
+  *_report.json
+
+
+🐳 DOCKER OPTION:
+
+  docker build -t redteam/recon .
+  docker run --rm -v $(pwd)/results:/recon/results \
+    redteam/recon python3 recon.py -t target.com
+
+
+⚠️  IMPORTANT:
+
+  ✓ Only scan authorized targets
+  ✓ Verify scope before scanning
+  ✓ Save all results for documentation
+
+
+💡 TIPS:
+
+  • Start with passive recon to minimize detection
+  • Use -v flag when learning or troubleshooting
+  • Feed results to nmap, httpx, nuclei for next steps
+  • Review CHEATSHEET.md for more examples
+
+
+🆘 HELP:
+
+  python3 recon.py --help
+  cat README.md
+  cat QUICKSTART.md
+
+
+═══════════════════════════════════════════════════════════════════
+
+Ready to go! 🎉
+
+Start with: python3 recon.py -t example.com -v
+
+═══════════════════════════════════════════════════════════════════

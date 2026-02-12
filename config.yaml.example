@@ -1,0 +1,184 @@
+# Red Team Recon Tool - Configuration File Example
+# Copy this file to config.yaml and customize for your environment
+# Note: Command-line arguments override these settings
+
+# Target configuration
+target:
+  domain: "example.com"
+  scope_patterns:
+    - "*.example.com"
+    - "*.dev.example.com"
+    - "*.staging.example.com"
+    # Add more scope patterns as needed
+
+# Reconnaissance settings
+recon:
+  # Passive reconnaissance
+  passive:
+    enabled: true
+    sources:
+      crtsh: true
+      hackertarget: true
+      threatcrowd: true
+      virustotal: true
+
+  # Active reconnaissance
+  active:
+    enabled: true
+    wordlist: "wordlist.txt"
+    # Or use external wordlists:
+    # wordlist: "/usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt"
+
+  # Permutation settings
+  permutation:
+    enabled: true
+    prefixes:
+      - "dev"
+      - "staging"
+      - "test"
+      - "uat"
+      - "prod"
+      - "api"
+      - "admin"
+      - "portal"
+      - "www"
+    suffixes:
+      - "dev"
+      - "test"
+      - "prod"
+      - "api"
+      - "1"
+      - "2"
+    separators:
+      - "-"
+      - "_"
+      - ""
+
+# Performance settings
+performance:
+  threads: 50
+  timeout: 3
+  max_retries: 2
+  retry_delay: 1
+
+# DNS resolver settings
+dns:
+  nameservers:
+    - "8.8.8.8"        # Google
+    - "8.8.4.4"        # Google
+    - "1.1.1.1"        # Cloudflare
+    - "1.0.0.1"        # Cloudflare
+  # Leave empty to use system default
+  # nameservers: []
+
+# Output settings
+output:
+  directory: "results"
+  formats:
+    - "txt"
+    - "json"
+  verbose: false
+  quiet: false
+  save_all: true
+  save_resolved: true
+  save_in_scope: true
+  save_out_of_scope: true
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: null     # Set to file path to enable file logging
+  # file: "recon.log"
+
+# Rate limiting (to avoid detection)
+rate_limit:
+  enabled: false
+  requests_per_second: 10
+  delay_between_batches: 0.5
+
+# Proxy settings (optional)
+proxy:
+  enabled: false
+  http: null
+  https: null
+  # Example:
+  # http: "http://127.0.0.1:8080"
+  # https: "http://127.0.0.1:8080"
+
+# User agent rotation (for web scraping)
+user_agents:
+  - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+  - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"
+
+# Notification settings (optional, for long-running scans)
+notifications:
+  enabled: false
+  slack:
+    webhook_url: null
+  email:
+    smtp_server: null
+    from_address: null
+    to_address: null
+
+# Integration with other tools
+integrations:
+  # Automatically feed results to other tools
+  auto_feed:
+    enabled: false
+    tools:
+      nmap:
+        enabled: false
+        command: "nmap -iL {input} -oA {output}"
+      httpx:
+        enabled: false
+        command: "httpx -l {input} -o {output}"
+      nuclei:
+        enabled: false
+        command: "nuclei -l {input} -o {output}"
+
+# Blacklist (domains to exclude from results)
+blacklist:
+  domains:
+    # - "exclude.example.com"
+  patterns:
+    # - "*.test.local"
+
+# API Keys (optional, for enhanced passive recon)
+api_keys:
+  shodan: null
+  censys_id: null
+  censys_secret: null
+  securitytrails: null
+  virustotal: null
+  # Example:
+  # shodan: "YOUR_API_KEY_HERE"
+
+# Advanced settings
+advanced:
+  # Wildcard detection and filtering
+  wildcard_detection: true
+  wildcard_threshold: 5  # Number of random subdomains to test
+
+  # Subdomain validation
+  validate_subdomains: true
+  min_subdomain_length: 1
+  max_subdomain_length: 63
+
+  # Results deduplication
+  deduplicate: true
+  case_sensitive: false
+
+  # Resource limits
+  max_subdomains: null  # null = unlimited
+  max_permutations: 10000
+
+# Engagement-specific notes
+engagement:
+  name: "Example Engagement"
+  client: "Example Corp"
+  date: "2026-02-11"
+  tester: "Red Team"
+  notes: |
+    Add any engagement-specific notes here.
+    These will be included in the JSON report.
